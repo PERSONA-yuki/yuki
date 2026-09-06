@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { characters, type Character } from "./data/characters";
 import { worlds } from "./data/worlds";
 import { updates } from "./data/updates";
+import CharacterDatabase from "./components/CharacterDatabase";
 
 type Page = "home" | "characters" | "worlds" | "gallery" | "updates" | "character" | "world" | "editor";
 let liveCharacters: Character[] = characters;
@@ -14,11 +15,12 @@ let liveUpdates: UpdateItem[] = updates;
 type HomeSettings = {
   logoLetter: string; logoImage: string; siteTitle: string;
   kicker: string; titleTop: string; titleBottom: string; intro: string;
-  buttonText: string; bannerUrl: string; noticeTitle: string; noticeBody: string;
+  buttonText: string; bannerUrl: string; noticeTitle: string; noticeSubtitle: string; noticeBody: string;
   noticeRightTitle: string; noticeRightBody: string;
   noticeLeftImage: string; noticeRightImage: string;
   bgmTitle: string; bgmArtist: string; bgmUrl: string;
   sns1Label: string; sns1Url: string; sns2Label: string; sns2Url: string;
+  sns3Label: string; sns3Url: string; sns4Label: string; sns4Url: string;
   footerTitle: string; footerText: string; footerBgColor: string; footerTextColor: string;
 };
 const defaultHome: HomeSettings = {
@@ -31,13 +33,16 @@ const defaultHome: HomeSettings = {
   buttonText: "VIEW CHARACTERS",
   bannerUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=2000&q=90",
   noticeTitle: "Atelier Nocturne에 오신 것을 환영합니다.",
+  noticeSubtitle: "새로운 설정과 이미지는 이곳에서 안내합니다.",
   noticeBody: "이곳은 창작 캐릭터와 세계관의 설정을 기록하는 개인 아카이브입니다. 상단 메뉴에서 인물, 세계관과 갤러리를 확인할 수 있습니다.",
   noticeRightTitle: "NOTICE",
   noticeRightBody: "캐릭터와 세계관 설정은 천천히 업데이트됩니다.\n모든 이미지와 설정의 무단 사용을 금합니다.",
   noticeLeftImage: "", noticeRightImage: "",
-  bgmTitle: "BLUE HOUR", bgmArtist: "Archive theme", bgmUrl: "",
+  bgmTitle: "쭌뽀 테마", bgmArtist: "랍저님", bgmUrl: "/audio/jjunbbo-theme.mp3",
   sns1Label: "Twitter", sns1Url: "https://twitter.com/",
   sns2Label: "Instagram", sns2Url: "https://instagram.com/",
+  sns3Label: "", sns3Url: "",
+  sns4Label: "", sns4Url: "",
   footerTitle: "ATELIER NOCTURNE",
   footerText: "Original character & world archive · 2026",
   footerBgColor: "#071529", footerTextColor: "#ffffff",
@@ -135,6 +140,15 @@ export default function Archive() {
         await saveArchive("atelier-home", liveHome);
         localStorage.setItem("restore-atelier-title-v2", "done");
       }
+      const needsBundledBgm = !liveHome.bgmUrl || liveHome.bgmUrl.startsWith("data:");
+      const shouldInstallLocalBgm = isLocalEditor && !localStorage.getItem("install-jjunbbo-bgm-v2");
+      if (shouldInstallLocalBgm || (!isLocalEditor && needsBundledBgm)) {
+        liveHome = { ...liveHome, bgmTitle: "쭌뽀 테마", bgmArtist: "랍저님", bgmUrl: "/audio/jjunbbo-theme.mp3" };
+        if (isLocalEditor) {
+          await saveArchive("atelier-home", liveHome);
+          localStorage.setItem("install-jjunbbo-bgm-v2", "done");
+        }
+      }
       document.title = `${liveHome.siteTitle} — Character Archive`;
       setDataRevision(v => v + 1);
     })();
@@ -164,7 +178,7 @@ export default function Archive() {
     <main className="page-fade">
       {page === "home" && <Home go={go} openCharacter={openCharacter} openWorld={openWorld} />}
       {page === "characters" && <Characters openCharacter={openCharacter} />}
-      {page === "character" && <CharacterProfile character={liveCharacters.find(c => c.id === selected) || liveCharacters[0]} openCharacter={openCharacter} setLightbox={setLightbox} />}
+      {page === "character" && <CharacterDatabase character={liveCharacters.find(c => c.id === selected) || liveCharacters[0]} characters={liveCharacters} openCharacter={openCharacter} setLightbox={setLightbox} />}
       {page === "worlds" && <Worlds openWorld={openWorld} />}
       {page === "world" && <WorldDetail worldId={selectedWorld} openCharacter={openCharacter} />}
       {page === "gallery" && <Gallery setLightbox={setLightbox} />}
@@ -178,6 +192,15 @@ export default function Archive() {
 
 function SectionTitle({ eyebrow, title, link, onClick }: { eyebrow: string; title: string; link?: string; onClick?: () => void }) {
   return <div className="section-title reveal"><div><small>{eyebrow}</small><h2>{title}</h2></div>{link && <button onClick={onClick}>{link} <span>↗</span></button>}</div>;
+}
+
+function FormattedText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return <>{parts.map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith("*") && part.endsWith("*")) return <em key={index}>{part.slice(1, -1)}</em>;
+    return <span key={index}>{part}</span>;
+  })}</>;
 }
 
 function Home({ go, openCharacter, openWorld }: { go: (p: Page) => void; openCharacter: (id: string) => void; openWorld: (id: string) => void }) {
@@ -195,15 +218,15 @@ function Home({ go, openCharacter, openWorld }: { go: (p: Page) => void; openCha
     </section>
     <section className="home-notices">
       <div className="notice-highlight reveal">
-        <h2>{liveHome.noticeTitle}</h2>
+        <h2><FormattedText text={liveHome.noticeTitle}/></h2>
+        {liveHome.noticeSubtitle && <p className="notice-subtitle"><FormattedText text={liveHome.noticeSubtitle}/></p>}
         <div className="notice-columns">
-          <article>{liveHome.noticeLeftImage && <img src={liveHome.noticeLeftImage} alt="왼쪽 공지 이미지"/>}<p>{liveHome.noticeBody}</p></article>
-          <article>{liveHome.noticeRightImage && <img src={liveHome.noticeRightImage} alt="오른쪽 공지 이미지"/>}<p>{liveHome.noticeRightBody}</p></article>
+          <article>{liveHome.noticeLeftImage && <img src={liveHome.noticeLeftImage} alt="왼쪽 공지 이미지"/>}<p><FormattedText text={liveHome.noticeBody}/></p></article>
+          <article>{liveHome.noticeRightImage && <img src={liveHome.noticeRightImage} alt="오른쪽 공지 이미지"/>}<p><FormattedText text={liveHome.noticeRightBody}/></p></article>
         </div>
       </div>
       <div className="social-links">
-        {liveHome.sns1Label && <a href={liveHome.sns1Url || "#"} target="_blank" rel="noreferrer"><span>↗</span><b>{liveHome.sns1Label}</b><i>→</i></a>}
-        {liveHome.sns2Label && <a href={liveHome.sns2Url || "#"} target="_blank" rel="noreferrer"><span>↗</span><b>{liveHome.sns2Label}</b><i>→</i></a>}
+        {[[liveHome.sns1Label, liveHome.sns1Url], [liveHome.sns2Label, liveHome.sns2Url], [liveHome.sns3Label, liveHome.sns3Url], [liveHome.sns4Label, liveHome.sns4Url]].map(([label, url], index) => label && <a href={url || "#"} target="_blank" rel="noreferrer" key={`${label}-${index}`}><span>↗</span><b><FormattedText text={label}/></b><i>→</i></a>)}
       </div>
       <BgmCard home={liveHome}/>
     </section>
@@ -289,9 +312,9 @@ function Editor({ onSaved }: { onSaved: (destination?: Page) => void }) {
   const change = <K extends keyof Character,>(key: K, value: Character[K]) => setItems(old => old.map((c, i) => i === index ? { ...c, [key]: value } : c));
   const changeRecord = (section: "basicProfile" | "appearance" | "personality" | "ability" | "story", key: string, value: string) =>
     change(section, { ...current[section], [key]: value });
-  const changeTimeline = (i: number, key: "year" | "text", value: string) =>
+  const changeTimeline = (i: number, key: "year" | "text" | "logId", value: string) =>
     change("timeline", current.timeline.map((item, n) => n === i ? { ...item, [key]: value } : item));
-  const changeRelationship = (i: number, key: "characterId" | "label" | "description", value: string) =>
+  const changeRelationship = (i: number, key: "characterId" | "label" | "description" | "category" | "logId", value: string) =>
     change("relationships", current.relationships.map((item, n) => n === i ? { ...item, [key]: value } : item));
   const addGalleryImages = (files?: FileList | null) => {
     if (!files?.length) return;
@@ -301,8 +324,14 @@ function Editor({ onSaved }: { onSaved: (destination?: Page) => void }) {
       reader.readAsDataURL(file);
     });
   };
-  const changeLog = (i: number, key: "date" | "title" | "content", value: string) =>
+  const changeLog = (i: number, key: "date" | "title" | "content" | "type" | "preview", value: string) =>
     change("logs", (current.logs || []).map((log, n) => n === i ? { ...log, [key]: value } : log));
+  const changeProfile = (key: "intro" | "biography", value: string) =>
+    change("profile", { ...(current.profile || {}), [key]: value });
+  const changeLifestyle = (key: string, value: string) =>
+    change("detail", { ...(current.detail || {}), lifestyle: { ...(current.detail?.lifestyle || {}), [key]: value } });
+  const changePrompt = (i: number, key: string, value: string) =>
+    change("prompts", (current.prompts || []).map((prompt, n) => n === i ? { ...prompt, [key]: value } : prompt));
   const uploadCharacterImage = (key: "thumbnail" | "profileImage", file?: File) => {
     if (!file) return;
     const reader = new FileReader();
@@ -387,22 +416,40 @@ function Editor({ onSaved }: { onSaved: (destination?: Page) => void }) {
         <div className="detail-editor">
           <h2>상세 프로필 편집</h2>
           <label className="keyword-editor"><span>프로필 키워드 — 쉼표로 구분</span><textarea className="short-area" value={current.keywords.join(", ")} onChange={e => change("keywords", e.target.value.split(",").map(v => v.trim()).filter(Boolean))}/></label>
+          <section className="detail-block"><div className="detail-heading"><h3>PROFILE INTRODUCTION</h3></div>
+            <div className="record-edit-grid"><label><span>한 줄 소개</span><textarea value={current.profile?.intro || current.tagline} onChange={e => changeProfile("intro", e.target.value)}/></label><label><span>기본 프로필 — 긴 소개글</span><textarea value={current.profile?.biography || ""} onChange={e => changeProfile("biography", e.target.value)}/></label></div>
+          </section>
           <RecordEditor title="PROFILE" data={current.basicProfile} onChange={(k, v) => changeRecord("basicProfile", k, v)}/>
           <RecordEditor title="APPEARANCE" data={current.appearance} onChange={(k, v) => changeRecord("appearance", k, v)}/>
           <RecordEditor title="PERSONALITY" data={current.personality} onChange={(k, v) => changeRecord("personality", k, v)}/>
+          <section className="detail-block"><div className="detail-heading"><h3>LIFE STYLE</h3></div>
+            <div className="record-edit-grid">{["취미", "특기", "소지품", "흡연", "음주", "루틴", "기타"].map(key => <label key={key}><span>{key}</span><textarea value={current.detail?.lifestyle?.[key] || ""} onChange={e => changeLifestyle(key, e.target.value)}/></label>)}</div>
+          </section>
           <RecordEditor title="ABILITY" data={current.ability} onChange={(k, v) => changeRecord("ability", k, v)}/>
           <RecordEditor title="STORY" data={current.story} onChange={(k, v) => changeRecord("story", k, v)}/>
-          <section className="detail-block"><div className="detail-heading"><h3>STORY TIMELINE</h3><button onClick={() => change("timeline", [...current.timeline, { year: "연도", text: "새 사건" }])}>＋ 연표 추가</button></div>
-            {current.timeline.map((item, i) => <div className="inline-edit-row" key={i}><input value={item.year} onChange={e => changeTimeline(i, "year", e.target.value)}/><textarea value={item.text} onChange={e => changeTimeline(i, "text", e.target.value)}/><button onClick={() => change("timeline", current.timeline.filter((_, n) => n !== i))}>삭제</button></div>)}
+          <section className="detail-block"><div className="detail-heading"><h3>PROMPT LIBRARY</h3><button onClick={() => change("prompts", [...(current.prompts || []), { id: `prompt-${Date.now()}`, category: "BASE", title: "새 프롬프트", prompt: "", updatedAt: new Date().toISOString().slice(0, 10).replaceAll("-", ".") }])}>＋ 프롬프트 추가</button></div>
+            <div className="prompt-editor-list">{(current.prompts || []).map((prompt, i) => <article key={prompt.id}>
+              <select value={prompt.category} onChange={e => changePrompt(i, "category", e.target.value)}>{["BASE", "FULL BODY", "PORTRAIT", "CHIBI", "OUTFIT", "ETC"].map(category => <option key={category}>{category}</option>)}</select>
+              <input value={prompt.title} placeholder="제목" onChange={e => changePrompt(i, "title", e.target.value)}/>
+              <input value={prompt.platform || ""} placeholder="Platform" onChange={e => changePrompt(i, "platform", e.target.value)}/>
+              <input value={prompt.updatedAt || ""} placeholder="Updated 2026.07.30" onChange={e => changePrompt(i, "updatedAt", e.target.value)}/>
+              <textarea className="wide" value={prompt.prompt} placeholder="Prompt" onChange={e => changePrompt(i, "prompt", e.target.value)}/>
+              <textarea className="wide" value={prompt.negativePrompt || ""} placeholder="Negative Prompt" onChange={e => changePrompt(i, "negativePrompt", e.target.value)}/>
+              {["model", "sampler", "steps", "cfg", "seed", "memo", "resultImage"].map(key => <input key={key} value={String(prompt[key as keyof typeof prompt] || "")} placeholder={key} onChange={e => changePrompt(i, key, e.target.value)}/>)}
+              <button className="remove-row" onClick={() => change("prompts", (current.prompts || []).filter((_, n) => n !== i))}>삭제</button>
+            </article>)}</div>
           </section>
-          <section className="detail-block"><div className="detail-heading"><h3>RELATIONSHIP</h3><button onClick={() => change("relationships", [...current.relationships, { characterId: liveCharacters.find(c => c.id !== current.id)?.id || current.id, label: "관계명", description: "관계 설명" }])}>＋ 관계 추가</button></div>
-            {current.relationships.map((item, i) => <div className="relationship-edit-row" key={i}><select value={item.characterId} onChange={e => changeRelationship(i, "characterId", e.target.value)}>{items.filter(c => c.id !== current.id).map(c => <option value={c.id} key={c.id}>{c.name}</option>)}</select><input value={item.label} onChange={e => changeRelationship(i, "label", e.target.value)}/><textarea value={item.description} onChange={e => changeRelationship(i, "description", e.target.value)}/><button onClick={() => change("relationships", current.relationships.filter((_, n) => n !== i))}>삭제</button></div>)}
+          <section className="detail-block"><div className="detail-heading"><h3>STORY TIMELINE</h3><button onClick={() => change("timeline", [...current.timeline, { year: "연도", text: "새 사건" }])}>＋ 연표 추가</button></div>
+            {current.timeline.map((item, i) => <div className="inline-edit-row extended" key={i}><input value={item.year} onChange={e => changeTimeline(i, "year", e.target.value)}/><textarea value={item.text} onChange={e => changeTimeline(i, "text", e.target.value)}/><input value={item.logId || ""} placeholder="관련 로그 번호" onChange={e => changeTimeline(i, "logId", e.target.value)}/><button onClick={() => change("timeline", current.timeline.filter((_, n) => n !== i))}>삭제</button></div>)}
+          </section>
+          <section className="detail-block"><div className="detail-heading"><h3>RELATIONSHIP</h3><button onClick={() => change("relationships", [...current.relationships, { characterId: liveCharacters.find(c => c.id !== current.id)?.id || current.id, label: "관계명", description: "관계 설명", category: "ETC" }])}>＋ 관계 추가</button></div>
+            {current.relationships.map((item, i) => <div className="relationship-edit-row extended" key={i}><select value={item.characterId} onChange={e => changeRelationship(i, "characterId", e.target.value)}>{items.filter(c => c.id !== current.id).map(c => <option value={c.id} key={c.id}>{c.name}</option>)}</select><select value={item.category || "ETC"} onChange={e => changeRelationship(i, "category", e.target.value)}>{["PAIR", "FAMILY", "FRIEND", "ENEMY", "ETC"].map(category => <option key={category}>{category}</option>)}</select><input value={item.label} onChange={e => changeRelationship(i, "label", e.target.value)}/><textarea value={item.description} onChange={e => changeRelationship(i, "description", e.target.value)}/><input value={item.logId || ""} placeholder="관련 로그 번호" onChange={e => changeRelationship(i, "logId", e.target.value)}/><button onClick={() => change("relationships", current.relationships.filter((_, n) => n !== i))}>삭제</button></div>)}
           </section>
           <section className="detail-block"><div className="detail-heading"><h3>GALLERY</h3><label className="gallery-upload">＋ 이미지 추가<input type="file" accept="image/*" multiple onChange={e => addGalleryImages(e.target.files)}/></label></div>
-            <div className="gallery-edit-grid">{current.gallery.map((g, i) => <div key={i}><img src={g.url} alt=""/><input value={g.type} onChange={e => change("gallery", current.gallery.map((x, n) => n === i ? { ...x, type: e.target.value } : x))}/><input value={g.date} onChange={e => change("gallery", current.gallery.map((x, n) => n === i ? { ...x, date: e.target.value } : x))}/><button onClick={() => change("gallery", current.gallery.filter((_, n) => n !== i))}>삭제</button></div>)}</div>
+            <div className="gallery-edit-grid">{current.gallery.map((g, i) => <div key={i}><img src={g.url} alt=""/>{(["type", "date", "title", "description", "logId", "promptId"] as const).map(key => <input key={key} value={g[key] || ""} placeholder={key} onChange={e => change("gallery", current.gallery.map((x, n) => n === i ? { ...x, [key]: e.target.value } : x))}/>)}<button onClick={() => change("gallery", current.gallery.filter((_, n) => n !== i))}>삭제</button></div>)}</div>
           </section>
-          <section className="detail-block"><div className="detail-heading"><h3>LOG</h3><button onClick={() => change("logs", [...(current.logs || []), { date: new Date().toISOString().slice(0, 10).replaceAll("-", "."), title: "새 로그", content: "로그 내용을 입력하세요." }])}>＋ 로그 작성</button></div>
-            <div className="log-editor-list">{(current.logs || []).map((log, i) => <article key={i}><input value={log.date} onChange={e => changeLog(i, "date", e.target.value)}/><input value={log.title} onChange={e => changeLog(i, "title", e.target.value)}/><textarea value={log.content} onChange={e => changeLog(i, "content", e.target.value)}/><button onClick={() => change("logs", (current.logs || []).filter((_, n) => n !== i))}>삭제</button></article>)}</div>
+          <section className="detail-block"><div className="detail-heading"><h3>LOG</h3><button onClick={() => change("logs", [...(current.logs || []), { id: `log-${Date.now()}`, date: new Date().toISOString().slice(0, 10).replaceAll("-", "."), title: "새 로그", type: "STORY", preview: "", content: "로그 내용을 입력하세요." }])}>＋ 로그 작성</button></div>
+            <div className="log-editor-list">{(current.logs || []).map((log, i) => <article key={i}><input value={log.date} onChange={e => changeLog(i, "date", e.target.value)}/><input value={log.title} onChange={e => changeLog(i, "title", e.target.value)}/><input value={log.type || ""} placeholder="로그 종류" onChange={e => changeLog(i, "type", e.target.value)}/><textarea value={log.preview || ""} placeholder="짧은 미리보기" onChange={e => changeLog(i, "preview", e.target.value)}/><textarea value={log.content} onChange={e => changeLog(i, "content", e.target.value)}/><button onClick={() => change("logs", (current.logs || []).filter((_, n) => n !== i))}>삭제</button></article>)}</div>
           </section>
         </div>
         <p className="editor-note">이미지는 인터넷 이미지 주소를 붙여넣거나, 프로젝트의 public/images 폴더에 넣은 뒤 /images/파일명.jpg처럼 입력하세요.</p>
@@ -415,6 +462,24 @@ function Editor({ onSaved }: { onSaved: (destination?: Page) => void }) {
 
 function EditField({ label, value, onChange, wide }: { label: string; value: string; onChange: (v: string) => void; wide?: boolean }) {
   return <label className={wide ? "wide" : ""}><span>{label}</span><input value={value} onChange={e => onChange(e.target.value)}/></label>;
+}
+
+function FormattedTextarea({ label, value, onChange, wide, short }: { label: string; value: string; onChange: (value: string) => void; wide?: boolean; short?: boolean }) {
+  const textarea = useRef<HTMLTextAreaElement>(null);
+  const wrapSelection = (marker: "*" | "**") => {
+    const field = textarea.current;
+    if (!field) return;
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    const selected = value.slice(start, end) || "글씨";
+    const next = `${value.slice(0, start)}${marker}${selected}${marker}${value.slice(end)}`;
+    onChange(next);
+    requestAnimationFrame(() => {
+      field.focus();
+      field.setSelectionRange(start + marker.length, start + marker.length + selected.length);
+    });
+  };
+  return <label className={`${wide ? "wide " : ""}formatted-field`}><span>{label}</span><span className="format-tools"><button type="button" onClick={() => wrapSelection("**")}><strong>B</strong> 굵게</button><button type="button" onClick={() => wrapSelection("*")}><em>I</em> 기울임</button></span><textarea ref={textarea} className={short ? "short-area" : ""} value={value} onChange={e => onChange(e.target.value)}/></label>;
 }
 
 function RecordEditor({ title, data, onChange }: { title: string; data: Record<string, string>; onChange: (key: string, value: string) => void }) {
@@ -476,11 +541,12 @@ function NoticeEditor({ home, setHome, onSave }: { home: HomeSettings; setHome: 
   };
   return <div className="simple-editor">
     <section className="pinned-notice-editor">
-      <div><small>PINNED NOTICE</small><h2>홈 고정 공지</h2><p>홈 화면의 두 면 분할 영역에 크게 표시됩니다.</p></div>
+      <div><small>PINNED NOTICE</small><h2>홈 고정 공지</h2><p>큰 공지와 한 줄 소공지, 두 칸 공지를 각각 작성할 수 있습니다. 글씨를 선택한 뒤 굵게 또는 기울임 버튼을 누르세요.</p></div>
       <div className="form-grid">
-        <label className="wide"><span>공지 제목</span><textarea className="short-area" value={home.noticeTitle} onChange={e => setHome(v => ({ ...v, noticeTitle: e.target.value }))}/></label>
-        <label><span>왼쪽 공지 내용</span><textarea value={home.noticeBody} onChange={e => setHome(v => ({ ...v, noticeBody: e.target.value }))}/></label>
-        <label><span>오른쪽 공지 내용</span><textarea value={home.noticeRightBody} onChange={e => setHome(v => ({ ...v, noticeRightBody: e.target.value }))}/></label>
+        <FormattedTextarea wide short label="큰 공지" value={home.noticeTitle} onChange={noticeTitle => setHome(v => ({ ...v, noticeTitle }))}/>
+        <FormattedTextarea wide short label="소공지 — 한 줄" value={home.noticeSubtitle} onChange={noticeSubtitle => setHome(v => ({ ...v, noticeSubtitle }))}/>
+        <FormattedTextarea label="공지 1" value={home.noticeBody} onChange={noticeBody => setHome(v => ({ ...v, noticeBody }))}/>
+        <FormattedTextarea label="공지 2" value={home.noticeRightBody} onChange={noticeRightBody => setHome(v => ({ ...v, noticeRightBody }))}/>
         <label><span>왼쪽 공지 이미지 선택</span><input className="file-input" type="file" accept="image/*" onChange={e => noticeImageUpload("noticeLeftImage", e.target.files?.[0])}/></label>
         <label><span>오른쪽 공지 이미지 선택</span><input className="file-input" type="file" accept="image/*" onChange={e => noticeImageUpload("noticeRightImage", e.target.files?.[0])}/></label>
         <label><span>왼쪽 이미지 URL</span><textarea className="url-area" value={home.noticeLeftImage} onChange={e => setHome(v => ({ ...v, noticeLeftImage: e.target.value }))}/></label>
@@ -503,10 +569,14 @@ function NoticeEditor({ home, setHome, onSave }: { home: HomeSettings; setHome: 
     <section className="pinned-notice-editor">
       <div><small>SOCIAL LINKS</small><h2>SNS 링크</h2><p>비워둔 SNS 이름은 홈에 표시되지 않습니다.</p></div>
       <div className="form-grid">
-        <EditField label="SNS 1 이름" value={home.sns1Label} onChange={v => setHome(h => ({ ...h, sns1Label: v }))}/>
+        <FormattedTextarea short label="SNS 1 이름" value={home.sns1Label} onChange={sns1Label => setHome(h => ({ ...h, sns1Label }))}/>
         <EditField label="SNS 1 링크" value={home.sns1Url} onChange={v => setHome(h => ({ ...h, sns1Url: v }))}/>
-        <EditField label="SNS 2 이름" value={home.sns2Label} onChange={v => setHome(h => ({ ...h, sns2Label: v }))}/>
+        <FormattedTextarea short label="SNS 2 이름" value={home.sns2Label} onChange={sns2Label => setHome(h => ({ ...h, sns2Label }))}/>
         <EditField label="SNS 2 링크" value={home.sns2Url} onChange={v => setHome(h => ({ ...h, sns2Url: v }))}/>
+        <FormattedTextarea short label="SNS 3 이름" value={home.sns3Label} onChange={sns3Label => setHome(h => ({ ...h, sns3Label }))}/>
+        <EditField label="SNS 3 링크" value={home.sns3Url} onChange={v => setHome(h => ({ ...h, sns3Url: v }))}/>
+        <FormattedTextarea short label="SNS 4 이름" value={home.sns4Label} onChange={sns4Label => setHome(h => ({ ...h, sns4Label }))}/>
+        <EditField label="SNS 4 링크" value={home.sns4Url} onChange={v => setHome(h => ({ ...h, sns4Url: v }))}/>
       </div>
     </section>
     <div className="editor-actions"><button className="save" onClick={onSave}>고정 공지 저장하고 홈에서 확인 →</button></div>
@@ -516,16 +586,45 @@ function NoticeEditor({ home, setHome, onSave }: { home: HomeSettings; setHome: 
 function BgmCard({ home }: { home: HomeSettings }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [audioError, setAudioError] = useState("");
+  const [volume, setVolume] = useState(0.45);
+  useEffect(() => {
+    const savedVolume = Number(localStorage.getItem("atelier-bgm-volume"));
+    if (Number.isFinite(savedVolume) && savedVolume >= 0 && savedVolume <= 1) setVolume(savedVolume);
+  }, []);
+  useEffect(() => {
+    if (audio.current) audio.current.volume = volume;
+  }, [volume, home.bgmUrl]);
+  useEffect(() => {
+    setPlaying(false);
+    setAudioError("");
+    if (audio.current && home.bgmUrl) {
+      audio.current.pause();
+      audio.current.currentTime = 0;
+      audio.current.load();
+    }
+  }, [home.bgmUrl]);
   const toggle = async () => {
     if (!audio.current || !home.bgmUrl) return;
-    if (audio.current.paused) { await audio.current.play(); setPlaying(true); }
-    else { audio.current.pause(); setPlaying(false); }
+    try {
+      setAudioError("");
+      if (audio.current.paused) { await audio.current.play(); setPlaying(true); }
+      else { audio.current.pause(); setPlaying(false); }
+    } catch {
+      setPlaying(false);
+      setAudioError("재생할 수 없는 음원 형식 또는 주소입니다.");
+    }
   };
   return <div className="bgm-card">
     <div className="music-icon">♫</div>
-    <div className="track-info"><b>{home.bgmTitle || "No BGM selected"}</b><small>{home.bgmArtist || "—"}</small><span><i className={playing ? "playing" : ""}/></span></div>
+    <div className="track-info"><b>{home.bgmTitle || "No BGM selected"}</b><small>{audioError || home.bgmArtist || "—"}</small><span><i className={playing ? "playing" : ""}/></span></div>
     <button onClick={toggle} disabled={!home.bgmUrl} aria-label="배경음악 재생">{playing ? "Ⅱ" : "▶"}</button>
-    <audio ref={audio} src={home.bgmUrl} loop onEnded={() => setPlaying(false)}/>
+    <label className="volume-control"><span aria-hidden="true">VOL</span><input type="range" min="0" max="1" step="0.01" value={volume} aria-label="BGM 음량" onChange={e => {
+      const nextVolume = Number(e.target.value);
+      setVolume(nextVolume);
+      localStorage.setItem("atelier-bgm-volume", String(nextVolume));
+    }}/><output>{Math.round(volume * 100)}%</output></label>
+    {home.bgmUrl ? <audio ref={audio} src={home.bgmUrl} preload="auto" loop onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setAudioError("음원 파일을 불러오지 못했습니다."); }}/>: null}
   </div>;
 }
 

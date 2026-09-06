@@ -1,35 +1,45 @@
 @echo off
 chcp 65001 >nul
-title Atelier Nocturne
+setlocal
+title 홈페이지 실행
 cd /d "%~dp0"
 
-where node >nul 2>nul
-if errorlevel 1 (
-  echo.
-  echo [실행 실패] Node.js가 설치되어 있지 않습니다.
-  echo https://nodejs.org 에서 LTS 버전을 설치한 뒤 다시 실행해주세요.
-  echo.
-  start "" "https://nodejs.org/"
-  pause
-  exit /b 1
+set "BUNDLED_NODE=%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe"
+set "NEXT_CLI=%~dp0node_modules\next\dist\bin\next"
+
+if exist "%BUNDLED_NODE%" (
+  set "NODE_EXE=%BUNDLED_NODE%"
+) else (
+  where node >nul 2>nul
+  if errorlevel 1 goto no_node
+  set "NODE_EXE=node"
 )
 
-if not exist "node_modules" (
-  echo 홈페이지를 처음 실행하기 위한 준비 중입니다...
-  call npm install
-  if errorlevel 1 (
-    echo.
-    echo 필요한 파일을 설치하지 못했습니다.
-    pause
-    exit /b 1
-  )
-)
+if not exist "%NEXT_CLI%" goto no_dependencies
 
 echo.
 echo 홈페이지를 여는 중입니다...
-start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 4; Start-Process 'http://localhost:3000'"
-call npm run dev
-
+echo 이 창을 닫으면 홈페이지도 종료됩니다.
 echo.
-echo 홈페이지가 종료되었습니다.
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://localhost:3000'"
+"%NODE_EXE%" "%NEXT_CLI%" dev --webpack -H 127.0.0.1 -p 3000
+goto finished
+
+:no_node
+echo.
+echo [실행 실패] 홈페이지 실행 프로그램을 찾지 못했습니다.
+echo Codex에서 다시 실행을 요청하거나 Node.js LTS를 설치해주세요.
+goto finished
+
+:no_dependencies
+echo.
+echo [실행 실패] 홈페이지에 필요한 파일을 찾지 못했습니다.
+echo Codex에서 "홈페이지 실행 파일 복구해줘"라고 요청해주세요.
+goto finished
+
+:finished
+echo.
+echo 홈페이지가 종료되었거나 실행하지 못했습니다.
+echo 아래 오류가 있다면 화면을 캡처해 보내주세요.
 pause
+endlocal

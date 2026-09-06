@@ -1,11 +1,25 @@
+export type PromptCategory = "BASE" | "FULL BODY" | "PORTRAIT" | "CHIBI" | "OUTFIT" | "ETC";
+export type CharacterPrompt = {
+  id: string; category: PromptCategory; title: string; prompt: string;
+  negativePrompt?: string; platform?: string; model?: string; sampler?: string;
+  steps?: string; cfg?: string; seed?: string; memo?: string; updatedAt?: string; resultImage?: string;
+};
+export type CharacterProfileData = { intro?: string; biography?: string; fields?: Record<string, string> };
+export type CharacterDetailData = {
+  appearanceDescription?: string; appearance?: Record<string, string>;
+  personalityDescription?: string; personalityKeywords?: string[];
+  personality?: Record<string, string>; lifestyle?: Record<string, string>;
+};
+
 export type Character = {
   id: string; name: string; englishName: string; codename: string; world: string; type: string;
   thumbnail: string; profileImage: string; accentColor: string; tagline: string; quote: string; keywords: string[];
   basicProfile: Record<string, string>; appearance: Record<string, string>; personality: Record<string, string>;
-  ability: Record<string, string>; story: Record<string, string>; timeline: { year: string; text: string }[];
-  relationships: { characterId: string; label: string; description: string }[];
-  gallery: { url: string; type: string; date: string }[];
-  logs?: { date: string; title: string; content: string }[];
+  ability: Record<string, string>; story: Record<string, string>; timeline: { year: string; text: string; logId?: string }[];
+  profile?: CharacterProfileData; detail?: CharacterDetailData; prompts?: CharacterPrompt[];
+  relationships: { characterId: string; label: string; description: string; category?: "PAIR" | "FAMILY" | "FRIEND" | "ENEMY" | "ETC"; logId?: string }[];
+  gallery: { url: string; type: string; date: string; title?: string; description?: string; logId?: string; promptId?: string }[];
+  logs?: { id?: string; date: string; title: string; content: string; type?: string; characters?: string[]; preview?: string }[];
 };
 
 const img = (id: string, w = 1000, h = 1300) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=88`;
