@@ -4,7 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseNames, slugOf } from "./names.mjs";
 import pools from "../data/seed/pools.json";
-import type { CharacterDetail, CharacterSummary, Pools, SiteSettings } from "./types";
+import worldSeed from "../data/seed/worlds.json";
+import type {
+  ArchiveData, CharacterDetail, CharacterSummary, GalleryEntry, Pools, RelationEdge, SiteSettings, WorldDetail, WorldSummary,
+} from "./types";
 
 export const demoSettings: SiteSettings = {
   siteTitle: "ATELIER NOCTURNE",
@@ -34,7 +37,8 @@ const IM_BONA: Partial<CharacterDetail> = {
   accentColor: "#8a1fa8",
   thumbnail: "/demo/im-bona-thumb.jpg",
   profileImage: "/demo/im-bona-profile.jpg",
-  worldName: "LIMEN",
+  worldName: "LIMEN — 리멘",
+  worldSlug: "limen",
   birthday: "3월 8일",
   documented: true,
   sections: [
@@ -53,7 +57,11 @@ const IM_BONA: Partial<CharacterDetail> = {
   ],
   relations: [{ name: "우준희", slug: null, label: "바보 토끼", description: "" }],
   variants: [],
-  gallery: [{ src: "/demo/im-bona-thumb.jpg", caption: null }, { src: "/demo/im-bona-profile.jpg", caption: null }],
+  gallery: [
+    { src: "/media/characters/oc-001/gallery-1.jpg", caption: "어린이날" },
+    { src: "/media/characters/oc-001/gallery-2.jpg", caption: "호그와트 1학년" },
+    { src: "/media/characters/oc-001/gallery-3.jpg", caption: "카지노 캣" },
+  ],
   revisions: [],
 };
 
@@ -75,6 +83,7 @@ export function demoCharacters(): CharacterSummary[] {
       accentColor: null,
       thumbnail: null,
       worldName: null,
+      worldSlug: null,
       documented: false,
       updatedAt: null,
     };
@@ -101,3 +110,59 @@ export const demoFortune: Pools = {
   color: pools.generator.color,
   motif: pools.generator.motif,
 };
+
+// ── 세계관 · 관계 · 갤러리 · 기록 (data/seed/worlds.json = 기존 사이트 LIMEN 문서) ──
+const DEMO_DATE = "2026-12-14T00:00:00+09:00";
+
+function demoWorldCharacters(slug: string) {
+  return demoCharacters().filter((c) => c.worldSlug === slug);
+}
+
+export function demoWorlds(): WorldSummary[] {
+  return worldSeed.map((w) => ({
+    id: w.slug, slug: w.slug, name: w.name, summary: w.summary, cover: w.cover,
+    characterCount: demoWorldCharacters(w.slug).length, chapterCount: w.sections.length, updatedAt: DEMO_DATE,
+  }));
+}
+
+export function demoWorld(slug: string): WorldDetail | null {
+  const w = worldSeed.find((x) => x.slug === slug);
+  if (!w) return null;
+  const chars = demoWorldCharacters(slug);
+  return {
+    id: w.slug, slug: w.slug, name: w.name, summary: w.summary, cover: w.cover, characterCount: chars.length, chapterCount: w.sections.length,
+    updatedAt: DEMO_DATE, description: w.description, sections: w.sections, characters: chars,
+  };
+}
+
+export function demoRelations(): RelationEdge[] {
+  const bona = demoCharacters().find((c) => c.ocNumber === "OC-001")!;
+  return [{
+    id: "demo-rel-1",
+    from: { key: bona.id, name: bona.name, slug: bona.slug, ocNumber: bona.ocNumber, oneLine: bona.oneLine, accentColor: bona.accentColor, thumbnail: bona.thumbnail },
+    to: { key: "name:우준희", name: "우준희", slug: null, ocNumber: null, oneLine: null, accentColor: null, thumbnail: null },
+    label: "바보 토끼",
+    description: "",
+  }];
+}
+
+export function demoGallery(): GalleryEntry[] {
+  const character = { name: "임보나", slug: "oc-001", ocNumber: "OC-001", accentColor: "#8a1fa8" };
+  return [
+    { id: "g2", src: "/media/characters/oc-001/gallery-2.jpg", caption: "호그와트 1학년", kind: null, credit: null, drawnOn: "2026-07-29", character },
+    { id: "g3", src: "/media/characters/oc-001/gallery-3.jpg", caption: "카지노 캣", kind: null, credit: null, drawnOn: "2026-07-29", character },
+    { id: "g1", src: "/media/characters/oc-001/gallery-1.jpg", caption: "어린이날", kind: null, credit: null, drawnOn: "2026-05-05", character },
+  ];
+}
+
+export function demoArchive(): ArchiveData {
+  return {
+    revisions: [
+      { id: "r3", createdAt: DEMO_DATE, summary: "세계관 문서 이전", targetType: "world", target: { name: "LIMEN — 리멘", href: "/worlds/limen", code: null } },
+      { id: "r2", createdAt: DEMO_DATE, summary: "기존 사이트에서 이전", targetType: "character", target: { name: "임보나", href: "/characters/oc-001", code: "OC-001" } },
+      { id: "r1", createdAt: DEMO_DATE, summary: "인명록 이름 일괄 등록", targetType: "site", target: null },
+    ],
+    entries: [],
+    notices: [],
+  };
+}

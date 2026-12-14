@@ -41,7 +41,7 @@ export default function AdminCharacters({ initial }: { initial: CharacterSummary
     if (error) return setMsg({ text: `등록 실패: ${error.message}`, ok: false });
     setItems((all) => [...all, ...(data ?? []).map((r) => ({
       id: r.id, ocNumber: r.oc_number, slug: r.slug, category: r.category, name: r.name, aliases: r.aliases ?? [],
-      englishName: null, oneLine: null, accentColor: null, thumbnail: null, worldName: null, documented: false, updatedAt: null,
+      englishName: null, oneLine: null, accentColor: null, thumbnail: null, worldName: null, worldSlug: null, documented: false, updatedAt: null,
     }))]);
     setBulk("");
     setMsg({ text: `${rows.length}명 등록됨 (${rows[0].oc_number}부터)`, ok: true });

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { INDEX_EN, INDEX_KO, compareKo, indexKey, matches } from "@/lib/hangul";
 import type { CharacterSummary } from "@/lib/types";
 import { Crystal, OWNER_COLOR, OwnerBadge, Snowflake, Star4, Tail, nameHue } from "./Motifs";
+import Portal from "./Portal";
 import styles from "./CharacterBrowser.module.css";
 
 type Tab = "all" | "oc" | "community";
@@ -174,6 +175,7 @@ export default function CharacterBrowser({ characters }: { characters: Character
         {total === 0 && <p className={styles.empty}>이 깊이에서는 아무것도 건져지지 않았어요.</p>}
       </div>
 
+      <Portal>
       <div className={`${styles.scrim} ${plate ? styles.open : ""}`} onClick={() => setPlate(null)} aria-hidden />
       <aside className={`${styles.plate} ${plate ? styles.open : ""}`} aria-label="도감 플레이트" aria-hidden={!plate}
         style={{ ["--pc" as string]: plate ? colorOf(plate) : "var(--acc)" }}>
@@ -208,6 +210,7 @@ export default function CharacterBrowser({ characters }: { characters: Character
           </>
         )}
       </aside>
+      </Portal>
     </div>
   );
 }

@@ -84,7 +84,7 @@ export default async function Home() {
                 <div className={styles.pnum}><span className="big">{documented}</span><span className={styles.of}>/ {total}</span><small>명의 문서가 쓰였어요</small></div>
                 <div className={styles.pbar}><i style={{ width: `${total ? (documented / total) * 100 : 0}%` }} /></div>
                 <p className="mute" style={{ margin: 0, fontSize: ".88rem" }}>등록 <b>{total}</b>명 · 문서화 <b>{documented}</b>명 · 문서 준비 중 <b>{total - documented}</b>명</p>
-                <div className="links"><Link className="lk cap" href="/characters">Open the dex →</Link></div>
+                <div className="links"><Link className="lk cap" href="/characters">Open the dex →</Link><Link className="lk m cap" href="/worlds">Worlds</Link><Link className="lk m cap" href="/relation">Relation</Link></div>
               </div>
               <ul className={`rows ${styles.counts}`}>
                 <li className="r"><span className="k cap">OC</span><span className={styles.kr}>인명록</span><span className="lead" /><span className={styles.cnt}>{oc}</span></li>
@@ -121,6 +121,7 @@ export default async function Home() {
                   </li>
                 ))}
               </ul>
+              <div className="links"><Link className="lk m cap" href="/archive">All records →</Link><Link className="lk m cap" href="/gallery">Gallery</Link></div>
             </div>
           </section>
         )}

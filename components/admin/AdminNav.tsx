@@ -6,6 +6,8 @@ import styles from "./admin.module.css";
 
 const ITEMS = [
   { href: "/admin", label: "인명록" },
+  { href: "/admin/worlds", label: "세계관" },
+  { href: "/admin/archive", label: "기록 보관소" },
   { href: "/admin/settings", label: "사이트 설정" },
   { href: "/admin/pools", label: "운세·생성기 단어" },
   { href: "/admin/ideas", label: "아이디어 서랍" },

@@ -52,6 +52,9 @@
 .rn { font-weight: 500; }
 .world { display: flex; align-items: baseline; gap: 14px; margin: 0; }
 .world b { font: 400 2rem var(--serif); }
+.wl { display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--line); }
+.wl span { color: var(--mute); font-size: .9rem; }
+.wl:hover, .wl:hover span { color: var(--acc); border-bottom-color: var(--acc); }
 .gal { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
 .gal a { flex: 0 0 auto; scroll-snap-align: start; }
 .gal img { height: min(52vh, 420px); width: auto; border: 1px solid var(--line); }

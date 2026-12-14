@@ -1,0 +1,14 @@
+.prose { max-width: 40em; }
+.prose p { margin: 0 0 1.1em; line-height: 1.95; }
+.lead > p:first-child { font-size: 1.12rem; line-height: 1.9; }
+.sub { margin: 0 0 1.6em; }
+.sub h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 .5em; font: 500 1.05rem var(--sans); }
+.sub h3::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--pc, var(--acc));
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.sub p { color: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+/* 용어 목록: 네모별로 이어진 한 줄 → 휴대폰에서는 자연스럽게 줄바꿈 */
+.terms { list-style: none; margin: 0 0 1.4em; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 6px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--hair); }
+.terms li { display: inline-flex; align-items: center; font: 400 1.02rem/1.6 var(--sans); }
+.terms li:not(:last-child)::after { content: ""; width: 6px; height: 6px; margin: 0 14px; background: var(--dim); opacity: .8;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }

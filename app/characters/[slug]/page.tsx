@@ -51,7 +51,7 @@ export default async function CharacterPage({ params }: Props) {
       </ul>
     ),
   });
-  if (c.worldName) secs.push({ id: "world", title: "세계관", body: <p className={styles.world}><span className="cap mute" style={{ fontSize: ".66rem" }}>World</span><b>{c.worldName}</b></p> });
+  if (c.worldName) secs.push({ id: "world", title: "세계관", body: <p className={styles.world}><span className="cap mute" style={{ fontSize: ".66rem" }}>World</span>{c.worldSlug ? <Link className={styles.wl} href={`/worlds/${c.worldSlug}`}><b>{c.worldName}</b><span aria-hidden>→</span></Link> : <b>{c.worldName}</b>}</p> });
   if (c.gallery.length) secs.push({
     id: "gallery", title: "갤러리",
     body: <div className={styles.gal}>{c.gallery.map((g) => <a key={g.src} href={g.src} target="_blank" rel="noreferrer"><img src={g.src} alt={g.caption ?? `${c.name} 갤러리`} loading="lazy" /></a>)}</div>,

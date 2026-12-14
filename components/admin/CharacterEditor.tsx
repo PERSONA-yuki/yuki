@@ -10,7 +10,7 @@ type Row = { label: string; value: string; is_private?: boolean };
 type Field = Row & { section: string };
 type Variant = { name: string; summary: string; is_private?: boolean };
 type Relation = { to_character_id: string | null; to_name: string | null; label: string; description: string; is_private?: boolean };
-type Gallery = { id?: string; image_path: string; caption: string | null };
+type Gallery = { id?: string; image_path: string; caption: string | null; kind?: string | null; credit?: string | null; drawn_on?: string | null };
 
 export type EditorData = {
   character: Record<string, unknown> & { id: string; name: string; oc_number: string; slug: string };
@@ -98,7 +98,7 @@ export default function CharacterEditor({ data }: { data: EditorData }) {
       from_character_id: id, to_character_id: x.to_character_id || null, to_name: x.to_character_id ? null : x.to_name?.trim(),
       label: x.label.trim(), description: x.description.trim(), is_private: Boolean(x.is_private), sort_order: i,
     }));
-    const g = gallery.map((x, i) => ({ character_id: id, image_path: x.image_path, caption: x.caption?.trim() || null, sort_order: i }));
+    const g = gallery.map((x, i) => ({ character_id: id, image_path: x.image_path, caption: x.caption?.trim() || null, kind: x.kind ?? null, credit: x.credit ?? null, drawn_on: x.drawn_on || null, sort_order: i }));
     if (f.length) steps.push(s.from("character_fields").insert(f));
     if (v.length) steps.push(s.from("character_variants").insert(v));
     if (r.length) steps.push(s.from("character_relations").insert(r));
@@ -256,6 +256,7 @@ export default function CharacterEditor({ data }: { data: EditorData }) {
               <img src={mediaUrl(g.image_path)!} alt="" />
               <button aria-label="빼기" onClick={() => setGallery((all) => all.filter((_, j) => j !== i))}>✕</button>
               <input className={styles.in} placeholder="설명" value={g.caption ?? ""} onChange={(e) => setGallery((all) => all.map((x, j) => (j === i ? { ...x, caption: e.target.value } : x)))} />
+              <input className={styles.in} type="date" aria-label="그린 날짜" value={g.drawn_on ?? ""} onChange={(e) => setGallery((all) => all.map((x, j) => (j === i ? { ...x, drawn_on: e.target.value || null } : x)))} />
             </div>
           ))}
           <label className={styles.drop}>+ 그림 올리기<input type="file" accept="image/*" onChange={(e) => upload(e.target.files?.[0], "gallery")} /></label>
