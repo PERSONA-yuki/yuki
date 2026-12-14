@@ -106,6 +106,7 @@ Supabase Storage  ──이미지 URL──▶ 공개 페이지
 - 3차(기획서 반영) 프로토타입: `designs/a-encyclopedia.html`(A 백과사전), `designs/b-dex.html`(B 수집형 도감), `designs/c-archive.html`(C 감성 홈+아카이브)
 - 4차 조합 시안: `designs/d-deepdive.html`(D Deep Dive), `designs/e-atlas.html`(E Celestial Atlas), `designs/f-editorial.html`(F Crystal Editorial)
 - 5차(참고 사이트 반영, Deep Dive 기반): `designs/g-deepdive2.html`(G), `designs/h-starrail.html`(H Star Rail), `designs/i-nightindex.html`(I Night Index)
+- 6차(수심 + 별 레일 + 오너 감성): `designs/j-fragments.html`(J Fragments), `designs/k-index.html`(K Index of Fragments)
 - 전체 시안 모음: `designs/atelier-nocturne-drafts.html`
 - 2차 시안 4종(E HUD / F Scrapbook / G Gothic / H Card Index): `docs/renewal/designs/persona-index-drafts-2.html`
 
