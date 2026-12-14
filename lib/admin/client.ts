@@ -30,3 +30,12 @@ async function shrink(file: File, maxSide: number): Promise<Blob> {
 export async function logRevision(targetType: "character" | "world" | "site", targetId: string | null, summary: string) {
   await db().from("revisions").insert({ target_type: targetType, target_id: targetId, summary });
 }
+
+/** 이미지가 아닌 파일(BGM 등)을 그대로 올립니다. */
+export async function uploadFile(file: File, folder: string): Promise<string> {
+  const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const path = `${folder}/${Date.now().toString(36)}.${ext}`;
+  const { error } = await db().storage.from("media").upload(path, file, { contentType: file.type || undefined, upsert: false });
+  if (error) throw error;
+  return path;
+}

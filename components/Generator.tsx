@@ -1,5 +1,7 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { ideaToCharacter, saveIdea } from "@/lib/admin/ideas";
 import type { Pools } from "@/lib/types";
 import { IconLock } from "./Icons";
 import { Snowflake, Star4 } from "./Motifs";
@@ -20,6 +22,11 @@ export default function Generator({ pools, isAdmin }: { pools: Pools; isAdmin: b
   const [cells, setCells] = useState<Record<string, Cell>>({});
   const [locks, setLocks] = useState<Record<string, boolean>>({});
   const [n, setN] = useState(0);
+  const [ownerMsg, setOwnerMsg] = useState("");
+  const router = useRouter();
+  const snapshot = () => Object.fromEntries(Object.entries(cells).map(([k, v]) => [k, { value: v.value, extra: v.extra ?? null }]));
+  const onSave = async () => { try { await saveIdea(snapshot()); setOwnerMsg("아이디어 서랍에 넣었어요."); } catch (e) { setOwnerMsg(`실패: ${(e as Error).message}`); } };
+  const onRegister = async () => { try { setOwnerMsg("초안 만드는 중…"); const id = await ideaToCharacter(snapshot()); router.push(`/admin/characters/${id}`); } catch (e) { setOwnerMsg(`실패: ${(e as Error).message}`); } };
 
   const pick = (pool: string, avoid?: string): Cell => {
     const arr = pools[pool] ?? [];
@@ -69,9 +76,10 @@ export default function Generator({ pools, isAdmin }: { pools: Pools; isAdmin: b
       </div>
       <div className={styles.owner}>
         <div className={styles.obtns}>
-          <button disabled={!isAdmin} aria-disabled={!isAdmin}><IconLock size={16} />아이디어 서랍에 저장</button>
-          <button disabled={!isAdmin} aria-disabled={!isAdmin}><IconLock size={16} />OC로 등록</button>
+          <button disabled={!isAdmin} aria-disabled={!isAdmin} onClick={onSave}><IconLock size={16} />아이디어 서랍에 저장</button>
+          <button disabled={!isAdmin} aria-disabled={!isAdmin} onClick={onRegister}><IconLock size={16} />OC로 등록</button>
         </div>
+        {isAdmin && ownerMsg && <p className={styles.note} role="status">{ownerMsg}</p>}
         {!isAdmin && <p className={styles.note}><IconLock size={16} />아이디어 서랍 저장 · OC로 등록은 오너 전용</p>}
       </div>
     </div>
