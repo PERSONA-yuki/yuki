@@ -101,7 +101,7 @@ export async function getCharacter(slug: string): Promise<CharacterDetail | null
       key,
       title: SECTION_TITLES[key],
       rows: (fields.data ?? [])
-        .filter((f) => f.section === key && f.value && f.value.trim() && f.value.trim() !== "-")
+        .filter((f) => f.section === key && f.value && f.value.trim() && !["-", "."].includes(f.value.trim()))
         .map((f) => ({ label: f.label, value: f.value })),
     }))
     .filter((s) => s.rows.length > 0); // 빈 항목은 숨김

@@ -17,7 +17,7 @@ const legacy = JSON.parse(fs.readFileSync(new URL("../data/legacy/archive-data.j
 const pools = JSON.parse(fs.readFileSync(new URL("../data/seed/pools.json", import.meta.url), "utf8"));
 
 const must = ({ data, error }) => { if (error) throw error; return data; };
-const clean = (v) => (typeof v === "string" && v.trim() && v.trim() !== "-" ? v.trim() : null);
+const clean = (v) => (typeof v === "string" && v.trim() && !["-", "."].includes(v.trim()) ? v.trim() : null);
 
 /** data URL이면 Storage에 올리고 경로 반환, 일반 URL/경로면 그대로 */
 async function upload(src, path) {
