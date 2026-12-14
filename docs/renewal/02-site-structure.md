@@ -103,7 +103,8 @@ Supabase Storage  ──이미지 URL──▶ 공개 페이지
 ## 8. 디자인 진행 원칙
 - 화면 디자인을 확정하기 전에 **시안 3~5개**를 먼저 보여주고 선택받는다.
 - 1차 시안 4종(A Nocturne / B Dossier / C Spectrum / D Editorial): `docs/renewal/designs/persona-index-drafts.html`
-- 3차(기획서 반영) 프로토타입 A 백과사전 / B 수집형 도감 / C 감성 홈+아카이브: `docs/renewal/designs/` (제작 중)
+- 3차(기획서 반영) 프로토타입: `designs/a-encyclopedia.html`(A 백과사전), `designs/b-dex.html`(B 수집형 도감), `designs/c-archive.html`(C 감성 홈+아카이브)
+- 전체 시안 모음: `designs/atelier-nocturne-drafts.html`
 - 2차 시안 4종(E HUD / F Scrapbook / G Gothic / H Card Index): `docs/renewal/designs/persona-index-drafts-2.html`
 
 ## 9. 다음 단계
