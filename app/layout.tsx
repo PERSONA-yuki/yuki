@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Atmosphere from "@/components/Atmosphere";
+import Companion from "@/components/Companion";
 import Header from "@/components/Header";
 import { getSettings } from "@/lib/data";
 import "./globals.css";
@@ -28,14 +30,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;500&family=Pinyon+Script&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
         />
       </head>
-      <body>
+      <body style={{ position: "relative" }}>
+        <Atmosphere />
         <Header title={s.siteTitle} logo={s.logoImage} bgm={{ title: s.bgmTitle, artist: s.bgmArtist, src: s.bgmSrc }} />
         <main>{children}</main>
-        <footer className="wrap" style={{ padding: "48px var(--gutter) 64px", color: "var(--mute)", fontSize: ".85rem" }}>
-          {/* 서명 이미지 교체 자리 */}
-          <div style={{ font: "400 1.8rem var(--script)", color: "var(--ink)" }}>— {s.ownerName}</div>
-          <div>© {new Date().getFullYear()} {s.siteTitle} · YUBLORE</div>
+        <footer className="site-foot">
+          <span className="cap" style={{ fontSize: ".66rem" }}>Guestbook · 방명록 — 준비 중</span>
+          <div>© {new Date().getFullYear()} {s.ownerName} · YUBLORE · 모든 이미지와 설정의 무단 사용을 금합니다.</div>
         </footer>
+        <Companion image="/demo/companion.jpg" bgm={{ title: s.bgmTitle, artist: s.bgmArtist }} />
       </body>
     </html>
   );

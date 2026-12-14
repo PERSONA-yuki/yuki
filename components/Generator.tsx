@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Pools } from "@/lib/types";
 import { IconLock } from "./Icons";
+import { Snowflake, Star4 } from "./Motifs";
+import styles from "./Generator.module.css";
 
 const ROWS: { key: string; label: string; pool: string }[] = [
   { key: "concept", label: "한 줄 콘셉트", pool: "concept" },
@@ -17,6 +19,7 @@ type Cell = { value: string; extra?: string | null };
 export default function Generator({ pools, isAdmin }: { pools: Pools; isAdmin: boolean }) {
   const [cells, setCells] = useState<Record<string, Cell>>({});
   const [locks, setLocks] = useState<Record<string, boolean>>({});
+  const [n, setN] = useState(0);
 
   const pick = (pool: string, avoid?: string): Cell => {
     const arr = pools[pool] ?? [];
@@ -26,45 +29,51 @@ export default function Generator({ pools, isAdmin }: { pools: Pools; isAdmin: b
     return c;
   };
 
-  const roll = useCallback(() => {
+  const roll = useCallback((keep: Record<string, boolean> = locks) => {
     setCells((prev) => {
       const next: Record<string, Cell> = { ...prev };
-      for (const r of ROWS) if (!locks[r.key]) next[r.key] = pick(r.pool, r.key === "p2" ? next.p1?.value : undefined);
+      for (const r of ROWS) if (!keep[r.key]) next[r.key] = pick(r.pool, r.key === "p2" ? next.p1?.value : undefined);
       return next;
     });
+    setN((v) => v + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locks, pools]);
 
   // 첫 조합은 클라이언트에서 뽑아 서버 렌더와 어긋나지 않게
   useEffect(() => { roll(); }, []); // eslint-disable-line react-hooks/exhaustive-deps, react-hooks/set-state-in-effect
 
+  const locked = Object.values(locks).filter(Boolean).length;
   return (
-    <div className="glass" style={{ padding: "clamp(18px, 4vw, 32px)", maxWidth: 640, ["--pc" as string]: cells.color?.extra ?? "var(--acc)" }}>
-      <div className="num mute" style={{ fontSize: ".78rem", letterSpacing: ".18em" }}>NEW FRAGMENT · 새로운 파편</div>
-      <ul className="rows" style={{ marginTop: 10 }}>
+    <div className={styles.gen} style={{ ["--pc" as string]: cells.color?.extra ?? "var(--acc)" }}>
+      <div className={styles.gh}><Snowflake /><span className="cap">Fragment · 새로운 파편</span><span className={styles.ln} /><span className={styles.no}>No. ???-{String(n).padStart(3, "0")}</span></div>
+      <h2 className={styles.title} key={`t${n}`}>{cells.concept?.value ?? "…"}</h2>
+      <ul className={`rows data ${styles.rows}`}>
         {ROWS.map((r) => (
-          <li key={r.key}>
+          <li key={r.key} className={`r ${locks[r.key] ? styles.on : ""}`}>
             <span className="k">{r.label}</span><span className="lead" />
-            <span className="v" style={{ color: locks[r.key] ? "var(--pc)" : undefined }}>
-              {r.key === "color" && cells.color?.extra && (
-                <i style={{ display: "inline-block", width: 12, height: 12, borderRadius: "50%", background: cells.color.extra, marginRight: 6, verticalAlign: "-1px" }} />
-              )}
+            <span className="v" key={locks[r.key] ? r.key : `${r.key}${n}`}>
+              {r.key === "color" && cells.color?.extra && <i className="sw" style={{ background: cells.color.extra }} />}
               {cells[r.key]?.value ?? "…"}
             </span>
-            <button aria-label={`${r.label} ${locks[r.key] ? "고정 해제" : "고정"}`} aria-pressed={Boolean(locks[r.key])}
-              onClick={() => setLocks((l) => ({ ...l, [r.key]: !l[r.key] }))}
-              style={{ width: 40, height: 40, display: "grid", placeItems: "center", color: locks[r.key] ? "var(--pc)" : "var(--dim)" }}>
+            <button className={styles.lock} aria-label={`${r.label} ${locks[r.key] ? "잠금 풀기" : "잠그기"}`} aria-pressed={Boolean(locks[r.key])}
+              onClick={() => setLocks((l) => ({ ...l, [r.key]: !l[r.key] }))}>
               <IconLock size={18} open={!locks[r.key]} />
             </button>
           </li>
         ))}
       </ul>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
-        <button className="btn primary" onClick={roll}>다시 뽑기</button>
-        <button className="btn" onClick={() => { setLocks({}); setTimeout(roll, 0); }}>전체 초기화</button>
-        <button className="btn" disabled={!isAdmin} title={isAdmin ? "" : "오너 전용"}>아이디어 서랍에 저장</button>
+      <div className={styles.act}>
+        <button className={styles.roll} onClick={() => roll()}><Star4 />다시 뽑기</button>
+        <button className="lk m" onClick={() => { setLocks({}); roll({}); setN(0); }}>전체 초기화</button>
+        {locked > 0 && <span className={styles.count}>잠금 {locked}줄</span>}
       </div>
-      {!isAdmin && <p className="mute" style={{ fontSize: ".8rem", margin: "10px 0 0" }}>아이디어 서랍 저장 · OC로 등록은 오너 전용이에요.</p>}
+      <div className={styles.owner}>
+        <div className={styles.obtns}>
+          <button disabled={!isAdmin} aria-disabled={!isAdmin}><IconLock size={16} />아이디어 서랍에 저장</button>
+          <button disabled={!isAdmin} aria-disabled={!isAdmin}><IconLock size={16} />OC로 등록</button>
+        </div>
+        {!isAdmin && <p className={styles.note}><IconLock size={16} />아이디어 서랍 저장 · OC로 등록은 오너 전용</p>}
+      </div>
     </div>
   );
 }

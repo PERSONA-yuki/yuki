@@ -1,5 +1,5 @@
 /* 페이지 맨 위 오로라 (다크 전용) */
-.aurora { position: absolute; left: 0; right: 0; top: 0; height: min(110svh, 1000px); pointer-events: none; z-index: 1; mix-blend-mode: screen;
+.aurora { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; height: min(110svh, 1000px); pointer-events: none; z-index: 1; mix-blend-mode: screen;
   background: radial-gradient(62% 52% at 24% 26%, #ada8ef5e, transparent 70%), radial-gradient(50% 46% at 74% 18%, #8fe0d046, transparent 70%), radial-gradient(46% 40% at 52% 44%, #699bff40, transparent 72%);
   -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent);
   animation: aur 18s ease-in-out infinite alternate; }
@@ -20,7 +20,7 @@
 .sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
 /* 비눗방울 */
-.bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
+.bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
 .bb { position: absolute; pointer-events: auto; cursor: pointer; animation: bup linear infinite; -webkit-tap-highlight-color: transparent; }
 .bb i { position: absolute; inset: 0; border-radius: 50%; animation: bsw 8s ease-in-out infinite alternate;
   background: radial-gradient(circle at 30% 27%, #ffffffb0 0 5%, #ffffff00 9%), radial-gradient(circle at 68% 76%, #c7c3f52e, #c7c3f500 46%), radial-gradient(circle at 50% 50%, #ffffff00 58%, #bfe3ff1f 100%); }

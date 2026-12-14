@@ -6,19 +6,19 @@ const base = (size = 22) => ({
 });
 
 export const IconSearch = ({ size }: P) => (
-  <svg {...base(size)}><circle cx="10.5" cy="10.5" r="6.5" /><path d="M7.8 8.2a3 3 0 0 1 2.4-1.6" /><path d="m15.4 15.4 4.6 4.6" /></svg>
+  <svg {...base(size)}><circle cx="10.5" cy="10.5" r="6.2" /><path d="M7.6 8.6a3.4 3.4 0 0 1 2.3-1.7" /><path d="M15.2 15.2l4.6 4.6" /></svg>
 );
 export const IconMenu = ({ size }: P) => (
-  <svg {...base(size)}><path d="M3 7c2-1.3 4-1.3 6 0s4 1.3 6 0 4-1.3 6 0" /><path d="M3 12c2-1.3 4-1.3 6 0s4 1.3 6 0" /><path d="M3 17c2-1.3 4-1.3 6 0" /></svg>
+  <svg {...base(size)}><path d="M3.5 7.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0 3.3-1.2 4-.8" /><path d="M3.5 12.5c2-1.5 4-1.5 6 0s4 1.5 6 0" /><path d="M3.5 17.5c1.7-1.3 3.3-1.3 5 0" /></svg>
 );
 export const IconMoon = ({ size }: P) => (
-  <svg {...base(size)}><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z" /></svg>
+  <svg {...base(size)}><path d="M19 14.6A7.4 7.4 0 0 1 9.4 5a7.4 7.4 0 1 0 9.6 9.6z" /><circle cx="17.2" cy="5.8" r=".6" /></svg>
 );
 export const IconSun = ({ size }: P) => (
-  <svg {...base(size)}><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+  <svg {...base(size)}><circle cx="12" cy="12" r="3.8" /><path d="M12 3.6v1.6M12 18.8v1.6M3.6 12h1.6M18.8 12h1.6M6.1 6.1l1.1 1.1M16.8 16.8l1.1 1.1M6.1 17.9l1.1-1.1M16.8 7.2l1.1-1.1" /></svg>
 );
 export const IconBgm = ({ size }: P) => (
-  <svg {...base(size)}><circle cx="12" cy="12" r="9" /><path d="M7.5 8.8a5 5 0 0 1 3-2.6" /><path d="M13.5 15.5V8.5l3 1" /><circle cx="11.6" cy="15.6" r="1.9" /></svg>
+  <svg {...base(size)}><circle cx="11" cy="12.5" r="7.5" /><path d="M8.3 9.2a3.2 3.2 0 0 1 2-1.5" /><path d="M12.6 15.6V9.4l3-1" /><circle cx="11.3" cy="15.7" r="1.3" /><circle cx="19.3" cy="4.6" r="1.3" /></svg>
 );
 export const IconClose = ({ size }: P) => (
   <svg {...base(size)}><path d="M6 6l12 12M18 6 6 18" /></svg>

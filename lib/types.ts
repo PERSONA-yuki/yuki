@@ -54,3 +54,7 @@ export interface SiteSettings {
 export interface Pools {
   [pool: string]: { value: string; extra?: string | null }[];
 }
+
+/** 클라이언트 컴포넌트(오늘의 캐릭터·운세)에 넘기는 가벼운 요약 */
+export type CharacterPick = Pick<CharacterSummary,
+  "ocNumber" | "slug" | "name" | "category" | "aliases" | "englishName" | "oneLine" | "accentColor" | "thumbnail" | "worldName" | "documented">;

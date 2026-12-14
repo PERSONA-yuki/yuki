@@ -43,7 +43,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { font-size: var(--fs); background: var(--bg); }
+html { font-size: var(--fs); background: var(--bg); overflow-x: clip; }
 body {
   margin: 0;
   color: var(--ink);
@@ -130,3 +130,16 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.site-foot { position: relative; z-index: 2; padding: 40px var(--gutter) calc(120px + env(safe-area-inset-bottom, 0px)) calc(var(--rx) + 30px); color: var(--mute); font-size: .84rem; display: grid; gap: 14px; justify-items: start; }
+.page-top { padding-top: calc(118px + env(safe-area-inset-top, 0px)); }
+
+/* 관리자·로그인 화면용 (기존 뼈대 호환) */
+.frag-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+.frag-head small { font: 500 .72rem var(--display); letter-spacing: .18em; color: var(--mute); }
+.frag-head h2 { margin: 0; font: 500 clamp(1.6rem, 4vw, 2.2rem)/1.15 var(--serif); }
+.frag-lead { font: italic 400 1.15rem/1.5 var(--serif); color: var(--lav); margin: 0 0 18px; }
+.btn.primary { border-color: var(--acc); color: var(--acc); }
+.hairline { border: 0; border-top: 1px solid var(--hair); margin: 0; }
+.wrap.frag { padding: calc(118px + env(safe-area-inset-top, 0px)) var(--gutter) 100px; }
+mark { background: color-mix(in srgb, var(--fly) 34%, transparent); color: inherit; padding: 0 1px; }

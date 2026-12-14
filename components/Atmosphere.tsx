@@ -32,7 +32,7 @@ export default function Atmosphere() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     /* eslint-disable react-hooks/set-state-in-effect -- 무작위 배치는 클라이언트에서만 */
     if (!reduce) setBubbles(Array.from({ length: N_BUBBLES }, (_, i) => makeBubble(i, N_BUBBLES)));
-    setClouds(Array.from({ length: 7 }, (_, k) => ({ w: k % 3 === 0 ? rand(34, 52) : rand(16, 30), top: (k + 0.3) / 7 * 100, left: k % 2 ? rand(-10, 25) : rand(50, 85), o: rand(0.5, 0.9), d: rand(50, 100) })));
+    setClouds(Array.from({ length: 7 }, (_, k) => ({ w: k % 3 === 0 ? rand(34, 52) : rand(16, 30), top: (k + 0.3) / 7 * 100, left: k % 2 ? rand(-10, 25) : rand(50, 85), o: rand(0.3, 0.6), d: rand(50, 100) })));
     /* eslint-enable react-hooks/set-state-in-effect */
 
     const cv = canvas.current!;

@@ -6,8 +6,10 @@ export const metadata = { title: "Character · 인명록" };
 export default async function CharactersPage() {
   const characters = await getCharacters();
   return (
-    <div className="wrap" style={{ paddingTop: 24, paddingBottom: 48 }}>
-      <div className="frag-head"><small>200m</small><h2>Character</h2><span className="mute">캐릭터 · 인명록</span></div>
+    <div className="lhead page-top">
+      <div className="cap">Character dex · 가라앉은 이름들</div>
+      <h1>The Dex</h1>
+      <p>이름은 전부 건져 두었어요. 방울 하나를 누르면 도감 플레이트가 열려요.</p>
       <CharacterBrowser characters={characters} />
     </div>
   );
