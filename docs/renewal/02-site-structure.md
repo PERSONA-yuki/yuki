@@ -15,7 +15,7 @@
 ## 2. 공개 영역 메뉴 (상단 내비게이션)
 
 ```
-YUBLORE   HOME   WORLD   CHARACTER   GALLERY   NOTICE   [🌙 다크모드] [🔍 검색]
+ATELIER NOCTURNE   HOME   WORLD   CHARACTER   RELATIONS   GALLERY   [🌙 다크모드] [🔍 검색]
 ```
 
 - 모바일: 햄버거 메뉴 + 하단 고정 탭(HOME / WORLD / CHARACTER / GALLERY) 검토
@@ -30,6 +30,7 @@ YUBLORE   HOME   WORLD   CHARACTER   GALLERY   NOTICE   [🌙 다크모드] [�
 | `/worlds/[slug]` | 세계관 상세 | 설명, 시대·조직·지역·종족·능력 체계·용어 탭, 소속 캐릭터 목록 | `world` |
 | `/characters` | 캐릭터 목록 | 카드 그리드, 세계관·등급·키워드 필터, 검색 | `characters` |
 | `/characters/[slug]` | 캐릭터 상세 | 프로필 / 외형 / 성격 / 능력 / 스토리 / 타임라인 / 관계 / 갤러리 탭 | `character` |
+| `/relations` | 관계도 | 캐릭터 관계를 그래프로 시각화, 세계관 필터, 노드 클릭 시 캐릭터 상세로 이동 | (신규) |
 | `/gallery` | 통합 갤러리 | 캐릭터·종류(일러스트·SD 등) 필터, 라이트박스 | `gallery` |
 | `/notice` | 공지·업데이트 | 공지 + 변경 기록 목록 | `updates` |
 | `/notice/[id]` | 공지 상세 | 본문 | (신규) |
@@ -80,7 +81,14 @@ Supabase Storage  ──이미지 URL──▶ 공개 페이지
 | 비공개 자료 | 공개 JSON에 섞임 | 별도 테이블, 관리자만 |
 | 검색 | 없음 | 통합 검색 |
 
-## 7. 결정이 필요한 항목 (확인 요청)
+## 7. 결정 사항 (2026-12-14 확정)
+
+1. 사이트 이름: **ATELIER NOCTURNE 유지**
+2. 메뉴 표기: **영문 유지**
+3. NOTICE 메뉴 노출: _미정 — 용도 확인 중_
+4. 관계도 페이지: **추가** (`/relations`, 상단 메뉴 RELATIONS)
+
+### (참고) 처음 제시한 질문
 1. 사이트 이름: 현재 코드의 `ATELIER NOCTURNE` 대신 **YUBLORE**로 통일할지
 2. 메뉴 표기: 영문(HOME/WORLD…) 유지 vs 한글 병기
 3. NOTICE를 상단 메뉴에 노출할지(현재는 메뉴에 없음)
