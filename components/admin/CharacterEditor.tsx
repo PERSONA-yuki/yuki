@@ -119,6 +119,17 @@ export default function CharacterEditor({ data }: { data: EditorData }) {
     router.refresh();
   };
 
+  // 오너 양식: 빠진 칸만 추가
+  const addTemplate = () => {
+    const want: Field[] = [
+      { section: "basic", label: "나이", value: "" }, { section: "basic", label: "성별", value: "" },
+      { section: "basic", label: "키", value: "" }, { section: "appearance", label: "외관적 특징", value: "" },
+      { section: "personality", label: "캐치프레이즈", value: "" }, { section: "basic", label: "기반", value: "" },
+    ];
+    setFields((all) => [...all, ...want.filter((w) => !all.some((f) => f.section === w.section && f.label === w.label))]);
+    setState({ text: "양식 칸을 넣었어요. 빈 칸은 공개 문서에서 숨겨져요.", ok: true });
+  };
+
   const move = <T,>(arr: T[], i: number, d: number) => {
     const j = i + d;
     if (j < 0 || j >= arr.length) return arr;
@@ -135,6 +146,10 @@ export default function CharacterEditor({ data }: { data: EditorData }) {
 
       <section className={styles.sec}>
         <h2>기본 정보</h2>
+        <p className={styles.hint} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          자주 쓰는 양식: 나이 · 성별 · 키 · 외관적 특징 · 캐치프레이즈(특성) · 기반 · 한마디(캐입)
+          <button className={styles.btn} style={{ minHeight: 36 }} onClick={addTemplate}>양식 칸 넣기</button>
+        </p>
         <div className={styles.grid}>
           <label className={styles.field}><span>이름</span><input className={styles.in} value={info.name} onChange={set("name")} /></label>
           <label className={styles.field}><span>번호</span><input className={styles.in} value={info.oc_number} onChange={set("oc_number")} /></label>
@@ -170,7 +185,7 @@ export default function CharacterEditor({ data }: { data: EditorData }) {
         <div className={styles.grid} style={{ marginTop: 14 }}>
           <label className={styles.field}><span>한 줄 설명</span><input className={styles.in} value={info.one_line} onChange={set("one_line")} /></label>
           <label className={styles.field}><span>태그라인</span><input className={styles.in} value={info.tagline} onChange={set("tagline")} /></label>
-          <label className={styles.field} style={{ gridColumn: "1 / -1" }}><span>대사</span><input className={styles.in} value={info.quote} onChange={set("quote")} /></label>
+          <label className={styles.field} style={{ gridColumn: "1 / -1" }}><span>한마디 (캐입 대사)</span><input className={styles.in} value={info.quote} onChange={set("quote")} /></label>
         </div>
       </section>
 
