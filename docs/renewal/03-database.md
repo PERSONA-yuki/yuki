@@ -193,12 +193,15 @@ using (is_admin()) with check (is_admin());
 
 | 추가 | 내용 |
 |---|---|
-| `characters.oc_number` | `OC-001` 고유번호 (unique, 자동 증가 + 수동 수정 가능) |
+| `characters.oc_number` | `OC-000`(오너캐 유키)부터 시작하는 고유번호, 커뮤는 `CM-001` (unique, 수동 수정 가능) |
+| `characters.category` | `owner` / `oc` / `community` |
 | `characters.birthday_month/day` | "생일인 캐릭터" 표시용 (프로필 텍스트와 별도) |
 | `character_variants` | AU·파생 설정: `character_id`, `name`(예: 학원 AU), `summary`(한 줄), 선택적 간단 프로필 몇 줄 — **별도 페이지 없음**, 상세 페이지 안 AU 항목으로만 표시 |
 | `character_relations.to_name` | 오너 OC가 아닌 인물(예: 우준희)은 캐릭터로 등록하지 않고 관계 행에 이름 + 한 줄 설명으로만 기록 (`to_character_id`는 null 허용) |
-| `pairs` / `pair_members` | 페어: slug, 이름, 테마 컬러, 대표 이미지, 서사, 상태 + 구성 캐릭터 |
+| `pairs` / `pair_members` | 페어 (우선순위 낮음 — 홈 '오늘의 페어'는 제외됨) |
 | `revisions` | 문서 변경 이력: 대상(캐릭터·세계관·페어), 요약, 시각 — ARCHIVE와 "최종 수정일"에 사용 |
+| `fortune_lines` | 오늘의 운세 한마디 문장 목록 (관리자 편집) |
+| `generator_pools` / `idea_drafts` | OC 생성기 단어 목록(관리자 편집) / 아이디어 서랍(🔒 오너 전용, OC 초안으로 전환 가능) |
 | `archive_entries` | 과거 설정·리메이크 기록 (공개/비공개 상태 포함) |
 
 > 콘텐츠 원칙(오너 확인): 사이트에는 오너의 OC만 등록. 캐릭터 설명은 한 줄 중심으로 간결하게, 빈 항목은 화면에서 숨김.
