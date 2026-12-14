@@ -35,7 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header title={s.siteTitle} logo={s.logoImage} bgm={{ title: s.bgmTitle, artist: s.bgmArtist, src: s.bgmSrc }} />
         <main>{children}</main>
         <footer className="site-foot">
-          <span className="cap" style={{ fontSize: ".66rem" }}>Guestbook · 방명록 — 준비 중</span>
+          <span className="cap" style={{ fontSize: ".66rem" }}>Guestbook · 방명록 — 준비 중 · <a href="/admin">Owner</a></span>
           <div>© {new Date().getFullYear()} {s.ownerName} · YUBLORE · 모든 이미지와 설정의 무단 사용을 금합니다.</div>
         </footer>
         <Companion image="/demo/companion.jpg" bgm={{ title: s.bgmTitle, artist: s.bgmArtist }} />

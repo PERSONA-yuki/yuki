@@ -154,6 +154,10 @@ export default function Header({ title, logo, bgm }: {
                   <button aria-pressed={theme === "dark"} onClick={() => applyTheme("dark")}>다크</button>
                 </div>
               </div>
+              <div className={styles.set}>
+                <span className={styles.lb}>오너</span>
+                <Link href="/admin" className="lk m">관리자 로그인 · 관리 →</Link>
+              </div>
             </div>
           </div>
         </div>
