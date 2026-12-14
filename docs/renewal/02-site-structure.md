@@ -97,6 +97,7 @@ Supabase Storage  ──이미지 URL──▶ 공개 페이지
 ## 8. 디자인 진행 원칙
 - 화면 디자인을 확정하기 전에 **시안 3~5개**를 먼저 보여주고 선택받는다.
 - 1차 시안 4종(A Nocturne / B Dossier / C Spectrum / D Editorial): `docs/renewal/designs/persona-index-drafts.html`
+- 2차 시안 4종(E HUD / F Scrapbook / G Gothic / H Card Index): `docs/renewal/designs/persona-index-drafts-2.html`
 
 ## 9. 다음 단계
 - 3단계: DB 스키마 및 RLS(공개/비공개 권한) 설계
