@@ -1,0 +1,48 @@
+/* 관리자 화면 공통 — 읽기 편하고 휴대폰에서 누르기 쉬운 폼 */
+.page { max-width: 880px; margin: 0 auto; padding: calc(84px + env(safe-area-inset-top, 0px)) var(--gutter) 120px; }
+.head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.head h1 { margin: 0; font: 500 clamp(1.8rem, 5vw, 2.4rem)/1.1 var(--serif); }
+.head small { color: var(--mute); }
+.nav { display: flex; gap: 4px 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin: 10px 0 28px; }
+.nav a, .nav button { min-height: 44px; display: inline-flex; align-items: center; color: var(--mute); font-size: .92rem; border-bottom: 1px solid transparent; }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--acc); }
+.sec { margin: 0 0 36px; }
+.sec h2 { font: 500 1.4rem var(--serif); margin: 0 0 4px; }
+.hint { color: var(--mute); font-size: .85rem; margin: 0 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px 18px; }
+.field { display: grid; gap: 4px; }
+.field > span { font-size: .8rem; color: var(--mute); }
+.in, .ta, .sel {
+  width: 100%; min-height: 44px; padding: 8px 12px; font: 16px/1.5 var(--sans); color: var(--ink);
+  background: color-mix(in srgb, var(--bg2) 70%, transparent); border: 1px solid var(--line); border-radius: 8px;
+}
+.ta { min-height: 88px; resize: vertical; }
+.in:focus, .ta:focus, .sel:focus { outline: none; border-color: var(--acc); }
+.row { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--hair); }
+@media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr) auto; } .row > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--mute); }
+.icon:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.bar { position: sticky; bottom: 0; z-index: 30; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--bg) 30%); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; font-size: .92rem; }
+.btn:hover { border-color: var(--acc); color: var(--acc); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.primary { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 18%, transparent); color: var(--ink); }
+.danger { border-color: #e0707066; color: #f0a0a0; }
+.status { font-size: .85rem; color: var(--mute); }
+.ok { color: #8fd6c8; }
+.err { color: #f27a6b; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.no { font: 500 .95rem var(--serif); color: var(--mute); width: 4.8rem; flex: none; letter-spacing: .06em; }
+.grow { flex: 1; min-width: 0; }
+.tag { font-size: .72rem; color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.thumb { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.thumb button { position: absolute; top: 4px; right: 4px; background: #0009; color: #fff; border-radius: 50%; width: 32px; height: 32px; }
+.thumb input { border: 0; border-top: 1px solid var(--line); border-radius: 0; min-height: 36px; font-size: 14px; }
+.drop { display: grid; place-items: center; min-height: 110px; border: 1px dashed var(--line); border-radius: 8px; color: var(--mute); font-size: .85rem; cursor: pointer; text-align: center; padding: 8px; }
+.drop input { display: none; }
+.preview { width: 120px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.swatch { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: none; }
