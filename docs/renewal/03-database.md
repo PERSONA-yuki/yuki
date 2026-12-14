@@ -195,10 +195,13 @@ using (is_admin()) with check (is_admin());
 |---|---|
 | `characters.oc_number` | `OC-001` 고유번호 (unique, 자동 증가 + 수동 수정 가능) |
 | `characters.birthday_month/day` | "생일인 캐릭터" 표시용 (프로필 텍스트와 별도) |
-| `character_variants` | AU·파생 설정: `character_id`, `name`(예: 학원 AU), 해당 변형의 프로필 항목·이미지 덮어쓰기 |
+| `character_variants` | AU·파생 설정: `character_id`, `name`(예: 학원 AU), `summary`(한 줄), 선택적 간단 프로필 몇 줄 — **별도 페이지 없음**, 상세 페이지 안 AU 항목으로만 표시 |
+| `character_relations.to_name` | 오너 OC가 아닌 인물(예: 우준희)은 캐릭터로 등록하지 않고 관계 행에 이름 + 한 줄 설명으로만 기록 (`to_character_id`는 null 허용) |
 | `pairs` / `pair_members` | 페어: slug, 이름, 테마 컬러, 대표 이미지, 서사, 상태 + 구성 캐릭터 |
 | `revisions` | 문서 변경 이력: 대상(캐릭터·세계관·페어), 요약, 시각 — ARCHIVE와 "최종 수정일"에 사용 |
 | `archive_entries` | 과거 설정·리메이크 기록 (공개/비공개 상태 포함) |
+
+> 콘텐츠 원칙(오너 확인): 사이트에는 오너의 OC만 등록. 캐릭터 설명은 한 줄 중심으로 간결하게, 빈 항목은 화면에서 숨김.
 
 ## 7. 다음 단계
 - 4단계: 프로젝트 골격 만들기 (Next.js 새 구조, Supabase 연결, 위 스키마를 SQL 마이그레이션 파일로) + 데이터 이전 스크립트
