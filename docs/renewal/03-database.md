@@ -1,4 +1,4 @@
-# PERSONA INDEX 리뉴얼 — 3단계: DB 스키마 및 권한(RLS) 설계
+# ATELIER NOCTURNE 리뉴얼 — 3단계: DB 스키마 및 권한(RLS) 설계
 
 - 작성일: 2026-12-14
 - 대상: Supabase (Postgres + Auth + Storage)
@@ -189,6 +189,17 @@ using (is_admin()) with check (is_admin());
 이전 직후 모든 콘텐츠는 `published`로 둔다(현재 공개 상태 그대로).
 현재 `"-"` 같은 빈 값 항목은 이전 시 그대로 옮기고, 관리자 화면에서 정리한다.
 
-## 6. 다음 단계
+## 6. 디자인 기획서 반영으로 추가할 항목 (4단계에서 스키마에 포함)
+
+| 추가 | 내용 |
+|---|---|
+| `characters.oc_number` | `OC-001` 고유번호 (unique, 자동 증가 + 수동 수정 가능) |
+| `characters.birthday_month/day` | "생일인 캐릭터" 표시용 (프로필 텍스트와 별도) |
+| `character_variants` | AU·파생 설정: `character_id`, `name`(예: 학원 AU), 해당 변형의 프로필 항목·이미지 덮어쓰기 |
+| `pairs` / `pair_members` | 페어: slug, 이름, 테마 컬러, 대표 이미지, 서사, 상태 + 구성 캐릭터 |
+| `revisions` | 문서 변경 이력: 대상(캐릭터·세계관·페어), 요약, 시각 — ARCHIVE와 "최종 수정일"에 사용 |
+| `archive_entries` | 과거 설정·리메이크 기록 (공개/비공개 상태 포함) |
+
+## 7. 다음 단계
 - 4단계: 프로젝트 골격 만들기 (Next.js 새 구조, Supabase 연결, 위 스키마를 SQL 마이그레이션 파일로) + 데이터 이전 스크립트
 - 준비물: Supabase 프로젝트 생성 (무료 플랜으로 충분) — 4단계에서 안내

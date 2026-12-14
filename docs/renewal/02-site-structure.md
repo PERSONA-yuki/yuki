@@ -15,7 +15,7 @@
 ## 2. 공개 영역 메뉴 (상단 내비게이션)
 
 ```
-PERSONA INDEX   HOME   WORLD   CHARACTER   RELATIONS   GALLERY   [🌙 다크모드] [🔍 검색]
+ATELIER NOCTURNE   HOME   CHARACTER   WORLD   RELATION   PAIR   GALLERY   ARCHIVE   [☾ 테마] [⌕ 검색] [♪ BGM]
 ```
 
 - 모바일: 햄버거 메뉴 + 하단 고정 탭(HOME / WORLD / CHARACTER / GALLERY) 검토
@@ -30,7 +30,9 @@ PERSONA INDEX   HOME   WORLD   CHARACTER   RELATIONS   GALLERY   [🌙 다크모
 | `/worlds/[slug]` | 세계관 상세 | 설명, 시대·조직·지역·종족·능력 체계·용어 탭, 소속 캐릭터 목록 | `world` |
 | `/characters` | 캐릭터 목록 | 카드 그리드, 세계관·등급·키워드 필터, 검색 | `characters` |
 | `/characters/[slug]` | 캐릭터 상세 | 프로필 / 외형 / 성격 / 능력 / 스토리 / 타임라인 / 관계 / 갤러리 탭 | `character` |
-| `/relations` | 관계도 | 캐릭터 관계를 그래프로 시각화, 세계관 필터, 노드 클릭 시 캐릭터 상세로 이동 | (신규) |
+| `/relation` | 관계도 | 캐릭터 관계를 그래프로 시각화, 세계관 필터, 노드 클릭 시 캐릭터 상세로 이동 | (신규) |
+| `/pairs`, `/pairs/[slug]` | 페어 | 페어 목록, 페어별 테마 컬러·대표 이미지·서사 | (신규) |
+| `/archive` | 아카이브 | 과거 설정, 리메이크 기록, 문서 변경 이력 | (신규) |
 | `/gallery` | 통합 갤러리 | 캐릭터·종류(일러스트·SD 등) 필터, 라이트박스 | `gallery` |
 | `/notice` | 공지·업데이트 | 공지 + 변경 기록 목록 | `updates` |
 | `/notice/[id]` | 공지 상세 | 본문 | (신규) |
@@ -83,10 +85,14 @@ Supabase Storage  ──이미지 URL──▶ 공개 페이지
 
 ## 7. 결정 사항 (2026-12-14 확정)
 
-1. 사이트 이름: **현재 이름 유지** — 운영 사이트에 실제로 표시되는 이름은 `PERSONA INDEX`(archive-data.json의 home.siteTitle). 코드 기본값 `ATELIER NOCTURNE`은 템플릿 잔재로 정리
+1. 아이덴티티(디자인 기획서 기준): 도메인 **YUBLORE**, 사이트 타이틀 **ATELIER NOCTURNE**, 오너 **Ublanc**, 서브 타이틀 *Original Character Encyclopedia*, 메인 문구 "문장과 문장 사이 피어난 파편" — 현재 운영 데이터의 `PERSONA INDEX` 표기는 리뉴얼 시 교체
 2. 메뉴 표기: **영문 유지**
 3. NOTICE: **상단 메뉴 미노출**. 홈 공지 박스 + 최근 업데이트 3개, 전체 목록(`/notice`)은 홈 '더보기'와 푸터 링크로 진입
-4. 관계도 페이지: **추가** (`/relations`, 상단 메뉴 RELATIONS)
+4. 관계도 페이지: **추가** (`/relation`, 상단 메뉴 RELATION)
+5. 기획서로 추가된 메뉴: **PAIR**(`/pairs`, `/pairs/[slug]` — 페어별 독립 테마), **ARCHIVE**(`/archive` — 과거 설정·리메이크·변경 이력)
+6. 캐릭터 고유번호 `OC-001` 형식, 캐릭터별 AU·파생 설정 전환, 문서 수정일 표시
+
+> 세부 디자인 방향은 `00-design-brief.md` 참고
 
 ### (참고) 처음 제시한 질문
 1. 사이트 이름: 현재 코드의 `ATELIER NOCTURNE` 대신 **YUBLORE**로 통일할지
@@ -97,6 +103,7 @@ Supabase Storage  ──이미지 URL──▶ 공개 페이지
 ## 8. 디자인 진행 원칙
 - 화면 디자인을 확정하기 전에 **시안 3~5개**를 먼저 보여주고 선택받는다.
 - 1차 시안 4종(A Nocturne / B Dossier / C Spectrum / D Editorial): `docs/renewal/designs/persona-index-drafts.html`
+- 3차(기획서 반영) 프로토타입 A 백과사전 / B 수집형 도감 / C 감성 홈+아카이브: `docs/renewal/designs/` (제작 중)
 - 2차 시안 4종(E HUD / F Scrapbook / G Gothic / H Card Index): `docs/renewal/designs/persona-index-drafts-2.html`
 
 ## 9. 다음 단계
