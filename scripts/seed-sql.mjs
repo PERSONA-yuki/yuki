@@ -39,19 +39,19 @@ out.push(`update characters set english_name=${q(clean(c.englishName))}, codenam
  tagline=${q(clean(c.tagline))}, quote=${q(clean(c.quote))}, keywords=${arr(c.keywords ?? [])}, one_line=${q("까칠 고양이. B급 가이드.")},
  accent_color=${q(clean(c.accentColor))}, birthday_month=3, birthday_day=8,
  thumbnail_path='/media/characters/oc-001/thumb.jpg', profile_image_path='/media/characters/oc-001/profile.jpg',
- world_id=(select id from worlds where slug='limen') where oc_number='OC-001';`);
-out.push(`delete from character_fields where character_id=(select id from characters where oc_number='OC-001');`);
+ world_id=(select id from worlds where slug='limen') where name='임보나';`);
+out.push(`delete from character_fields where character_id=(select id from characters where name='임보나');`);
 const SECTIONS = { basicProfile: "basic", appearance: "appearance", personality: "personality", ability: "ability", story: "story" };
 for (const [src, section] of Object.entries(SECTIONS)) {
   Object.entries(c[src] ?? {}).filter(([, v]) => clean(v)).forEach(([label, value], n) =>
-    out.push(`insert into character_fields (character_id,section,label,value,sort_order) select id,'${section}',${q(label)},${q(value.trim())},${n} from characters where oc_number='OC-001';`));
+    out.push(`insert into character_fields (character_id,section,label,value,sort_order) select id,'${section}',${q(label)},${q(value.trim())},${n} from characters where name='임보나';`));
 }
-out.push(`delete from gallery_items where character_id=(select id from characters where oc_number='OC-001');`);
+out.push(`delete from gallery_items where character_id=(select id from characters where name='임보나');`);
 (c.gallery ?? []).forEach((g, n) =>
-  out.push(`insert into gallery_items (character_id,image_path,caption,drawn_on,sort_order) select id,'/media/characters/oc-001/gallery-${n + 1}.jpg',${q(clean(g.type))},${q(clean(g.date)?.replaceAll(".", "-"))},${n} from characters where oc_number='OC-001';`));
-out.push(`delete from character_relations where from_character_id=(select id from characters where oc_number='OC-001');`);
-out.push(`insert into character_relations (from_character_id,to_name,label) select id,'우준희','바보 토끼' from characters where oc_number='OC-001';`);
-out.push(`insert into revisions (target_type,target_id,summary) select 'character',id,'기존 사이트에서 이전' from characters where oc_number='OC-001' and not exists (select 1 from revisions r where r.target_id=characters.id);`);
+  out.push(`insert into gallery_items (character_id,image_path,caption,drawn_on,sort_order) select id,'/media/characters/oc-001/gallery-${n + 1}.jpg',${q(clean(g.type))},${q(clean(g.date)?.replaceAll(".", "-"))},${n} from characters where name='임보나';`));
+out.push(`delete from character_relations where from_character_id=(select id from characters where name='임보나');`);
+out.push(`insert into character_relations (from_character_id,to_name,label) select id,'우준희','바보 토끼' from characters where name='임보나';`);
+out.push(`insert into revisions (target_type,target_id,summary) select 'character',id,'기존 사이트에서 이전' from characters where name='임보나' and not exists (select 1 from revisions r where r.target_id=characters.id);`);
 
 // 놀이터 단어
 out.push(`delete from generator_pools; delete from fortune_lines;`);

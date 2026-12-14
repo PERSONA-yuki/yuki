@@ -87,7 +87,7 @@ export function demoCharacters(): CharacterSummary[] {
       documented: false,
       updatedAt: null,
     };
-    return c.ocNumber === "OC-001" ? { ...base, ...IM_BONA, documented: true } as CharacterSummary : base;
+    return c.name === "임보나" ? { ...base, ...IM_BONA, documented: true } as CharacterSummary : base;
   });
   return cache;
 }
@@ -99,7 +99,7 @@ export function demoCharacter(slug: string): CharacterDetail | null {
     codename: null, type: null, quote: null, tagline: null, keywords: [], profileImage: null,
     birthday: null, sections: [], variants: [], relations: [], gallery: [], revisions: [], createdAt: null,
   };
-  return c.ocNumber === "OC-001" ? { ...empty, ...c, ...IM_BONA } as CharacterDetail : { ...empty, ...c };
+  return c.name === "임보나" ? { ...empty, ...c, ...IM_BONA } as CharacterDetail : { ...empty, ...c };
 }
 
 // ── 놀이터 단어 목록 (data/seed/pools.json, 관리자 화면에서 편집 예정) ──
@@ -136,7 +136,7 @@ export function demoWorld(slug: string): WorldDetail | null {
 }
 
 export function demoRelations(): RelationEdge[] {
-  const bona = demoCharacters().find((c) => c.ocNumber === "OC-001")!;
+  const bona = demoCharacters().find((c) => c.name === "임보나")!;
   return [{
     id: "demo-rel-1",
     from: { key: bona.id, name: bona.name, slug: bona.slug, ocNumber: bona.ocNumber, oneLine: bona.oneLine, accentColor: bona.accentColor, thumbnail: bona.thumbnail },
@@ -147,7 +147,8 @@ export function demoRelations(): RelationEdge[] {
 }
 
 export function demoGallery(): GalleryEntry[] {
-  const character = { name: "임보나", slug: "oc-001", ocNumber: "OC-001", accentColor: "#8a1fa8" };
+  const bona = demoCharacters().find((c) => c.name === "임보나")!;
+  const character = { name: bona.name, slug: bona.slug, ocNumber: bona.ocNumber, accentColor: "#8a1fa8" };
   return [
     { id: "g2", src: "/media/characters/oc-001/gallery-2.jpg", caption: "호그와트 1학년", kind: null, credit: null, drawnOn: "2026-07-29", character },
     { id: "g3", src: "/media/characters/oc-001/gallery-3.jpg", caption: "카지노 캣", kind: null, credit: null, drawnOn: "2026-07-29", character },
@@ -159,7 +160,7 @@ export function demoArchive(): ArchiveData {
   return {
     revisions: [
       { id: "r3", createdAt: DEMO_DATE, summary: "세계관 문서 이전", targetType: "world", target: { name: "LIMEN — 리멘", href: "/worlds/limen", code: null } },
-      { id: "r2", createdAt: DEMO_DATE, summary: "기존 사이트에서 이전", targetType: "character", target: { name: "임보나", href: "/characters/oc-001", code: "OC-001" } },
+      { id: "r2", createdAt: DEMO_DATE, summary: "기존 사이트에서 이전", targetType: "character", target: { name: "임보나", href: "/characters/oc-132", code: "OC-132" } },
       { id: "r1", createdAt: DEMO_DATE, summary: "인명록 이름 일괄 등록", targetType: "site", target: null },
     ],
     entries: [],
