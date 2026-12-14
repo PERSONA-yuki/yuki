@@ -15,7 +15,7 @@
 ## 2. 공개 영역 메뉴 (상단 내비게이션)
 
 ```
-ATELIER NOCTURNE   HOME   WORLD   CHARACTER   RELATIONS   GALLERY   [🌙 다크모드] [🔍 검색]
+PERSONA INDEX   HOME   WORLD   CHARACTER   RELATIONS   GALLERY   [🌙 다크모드] [🔍 검색]
 ```
 
 - 모바일: 햄버거 메뉴 + 하단 고정 탭(HOME / WORLD / CHARACTER / GALLERY) 검토
@@ -83,7 +83,7 @@ Supabase Storage  ──이미지 URL──▶ 공개 페이지
 
 ## 7. 결정 사항 (2026-12-14 확정)
 
-1. 사이트 이름: **ATELIER NOCTURNE 유지**
+1. 사이트 이름: **현재 이름 유지** — 운영 사이트에 실제로 표시되는 이름은 `PERSONA INDEX`(archive-data.json의 home.siteTitle). 코드 기본값 `ATELIER NOCTURNE`은 템플릿 잔재로 정리
 2. 메뉴 표기: **영문 유지**
 3. NOTICE: **상단 메뉴 미노출**. 홈 공지 박스 + 최근 업데이트 3개, 전체 목록(`/notice`)은 홈 '더보기'와 푸터 링크로 진입
 4. 관계도 페이지: **추가** (`/relations`, 상단 메뉴 RELATIONS)
@@ -94,5 +94,9 @@ Supabase Storage  ──이미지 URL──▶ 공개 페이지
 3. NOTICE를 상단 메뉴에 노출할지(현재는 메뉴에 없음)
 4. 캐릭터 **관계도**(그래프 시각화) 페이지를 추가할지 — 캐릭터가 늘면 유용
 
-## 8. 다음 단계
+## 8. 디자인 진행 원칙
+- 화면 디자인을 확정하기 전에 **시안 3~5개**를 먼저 보여주고 선택받는다.
+- 1차 시안 4종(A Nocturne / B Dossier / C Spectrum / D Editorial): `docs/renewal/designs/persona-index-drafts.html`
+
+## 9. 다음 단계
 - 3단계: DB 스키마 및 RLS(공개/비공개 권한) 설계

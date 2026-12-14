@@ -1,4 +1,4 @@
-# ATELIER NOCTURNE 리뉴얼 — 3단계: DB 스키마 및 권한(RLS) 설계
+# PERSONA INDEX 리뉴얼 — 3단계: DB 스키마 및 권한(RLS) 설계
 
 - 작성일: 2026-12-14
 - 대상: Supabase (Postgres + Auth + Storage)
